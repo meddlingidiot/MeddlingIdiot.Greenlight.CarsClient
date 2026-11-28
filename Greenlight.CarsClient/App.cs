@@ -151,6 +151,7 @@ public sealed class App : Application
         _config.JamArrivalMinutes = reloaded.JamArrivalMinutes;
         _config.CarScale = reloaded.CarScale;
         _config.Opacity = reloaded.Opacity;
+        _config.FadeUnderMouse = reloaded.FadeUnderMouse;
 
         RestartTraffic();
     }

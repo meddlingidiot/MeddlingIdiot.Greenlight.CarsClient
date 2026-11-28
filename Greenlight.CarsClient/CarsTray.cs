@@ -153,6 +153,14 @@ public sealed class CarsTray : IDisposable
             Opacity("Nearly solid", 0.8),
             Opacity("Half there", 0.5),
             Opacity("Barely there", 0.3)),
+        Check("Fades when the mouse is over it",
+            () => _config.FadeUnderMouse,
+            value =>
+            {
+                _config.FadeUnderMouse = value;
+                Persist();
+                OnConfigChanged?.Invoke();
+            }),
         Submenu("Traffic builds up after",
             Jam("Never", 0),
             Jam("1 minute", 1),

@@ -73,6 +73,14 @@ public sealed class CarsConfig
     public double Opacity { get; set; } = 1.0;
 
     /// <summary>
+    /// Fade almost to nothing while the mouse is over the road, to get at the taskbar buttons or
+    /// the window edge underneath. Off by default, as in SystemStrip: cars that vanish every
+    /// time the pointer heads for the taskbar read as cars that keep disappearing. Clicks go
+    /// through the road either way.
+    /// </summary>
+    public bool FadeUnderMouse { get; set; }
+
+    /// <summary>
     /// Load the file, writing the defaults out first if it is not there. A file that cannot
     /// be read or parsed falls back to the defaults rather than refusing to start: this is a
     /// desk toy, and a stray comma should not cost you the whole thing.

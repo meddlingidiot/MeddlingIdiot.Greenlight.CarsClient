@@ -33,6 +33,8 @@ notification area:
 - **Cars on the road** — stop and start them. Clicking the icon does the same.
 - **Where the road goes** — on top of the taskbar, across it, or along the bottom of the screen.
 - **Car size**, **How solid** — how much of the strip they take up, and how much they show through.
+- **Fades when the mouse is over it** — the road all but disappears while the pointer is on it, so
+  you can see the taskbar buttons underneath. Off to begin with; clicks go through either way.
 - **Traffic builds up after** — how long a red light runs before one more car joins the queue.
 - **Edit the cars…** — opens `cars.json`. **Reload the file** picks up hand edits without a restart.
 

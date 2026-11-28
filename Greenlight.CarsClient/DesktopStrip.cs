@@ -7,6 +7,9 @@ namespace Greenlight.CarsClient;
 public readonly record struct StripBounds(int X, int Y, int Width, int Height)
 {
     public bool IsEmpty => Width <= 0 || Height <= 0;
+
+    /// <summary>Whether a physical-pixel point is on the strip. Right and bottom edges are outside.</summary>
+    public bool Contains(int x, int y) => x >= X && x < X + Width && y >= Y && y < Y + Height;
 }
 
 /// <summary>Where to put the road.</summary>
@@ -71,6 +74,21 @@ public static class DesktopStrip
 
     [DllImport("user32.dll", SetLastError = true)]
     private static extern bool SystemParametersInfoW(uint uiAction, uint uiParam, ref Rect pvParam, uint fWinIni);
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct NativePoint
+    {
+        public int X, Y;
+    }
+
+    [DllImport("user32.dll")]
+    private static extern bool GetCursorPos(out NativePoint point);
+
+    /// <summary>
+    /// Where the mouse is, in physical pixels, or null on a secure desktop, where nobody may ask.
+    /// Asked for rather than listened to: a click-through window never gets pointer events.
+    /// </summary>
+    public static (int X, int Y)? Cursor() => GetCursorPos(out var p) ? (p.X, p.Y) : null;
 
     /// <summary>Where the cars should drive, in physical pixels.</summary>
     /// <param name="placement">What to do when there is a usable taskbar.</param>

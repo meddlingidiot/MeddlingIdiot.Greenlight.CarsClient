@@ -18,6 +18,7 @@ public sealed class CarsWindow : Window
     private readonly TrafficCanvas _canvas;
     private readonly DispatcherTimer _frames;
     private readonly Stopwatch _clock = Stopwatch.StartNew();
+    private readonly HoverFade _fade = new();
 
     private TimeSpan _lastFrame;
     private TimeSpan _lastHousekeeping;
@@ -81,9 +82,12 @@ public sealed class CarsWindow : Window
     /// </remarks>
     public void ApplyConfig()
     {
-        _canvas.Opacity = _config.Opacity;
+        ApplyOpacity();
         LayOutRoad();
     }
+
+    /// <summary>"How solid" from the tray, times however far the hover fade has got.</summary>
+    private void ApplyOpacity() => _canvas.Opacity = _config.Opacity * _fade.Value;
 
     /// <summary>
     /// Put the window over the strip and tell the simulation how long the road is. Re-run
@@ -125,6 +129,13 @@ public sealed class CarsWindow : Window
             if (DesktopStrip.Find(_config.Placement, _config.FallbackStripHeight) != _strip)
                 LayOutRoad();
         }
+
+        // Every frame rather than on a timer of its own, as SystemStrip has: the road is
+        // already redrawing sixty times a second, and one GetCursorPos is nothing beside that.
+        // Switching the option off mid-fade brings the road straight back, since the target
+        // becomes 1 whatever the mouse is doing.
+        var over = DesktopStrip.Cursor() is { } cursor && _strip.Contains(cursor.X, cursor.Y);
+        if (_fade.Advance(_config.FadeUnderMouse, over, elapsed)) ApplyOpacity();
 
         Simulation.Advance(elapsed);
         _canvas.InvalidateVisual();

@@ -12,12 +12,12 @@
     It references the SDK as a package, which is all an app of your own has to do:
       dotnet add package MeddlingIdiot.Greenlight.Sdk
 
-    net10.0-windows because the click-through and taskbar-finding bits are Win32. The SDK
+    net11.0-windows because the click-through and taskbar-finding bits are Win32. The SDK
     itself is plain net8.0/net10.0.
   -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net10.0-windows</TargetFramework>
+    <TargetFramework>net11.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Greenlight.CarsClient</RootNamespace>
@@ -28,15 +28,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.1.1" />
-    <PackageReference Include="Avalonia.Desktop" Version="12.1.1" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.1" />
+    <PackageReference Include="Avalonia" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.0" />
   </ItemGroup>
 
   <!-- The SDK and the updater, the same way your own app would take them. -->
   <ItemGroup>
-    <PackageReference Include="MeddlingIdiot.Greenlight.Sdk" Version="1.2.0" />
-    <PackageReference Include="MeddlingIdiot.Velopack" Version="1.2.1" />
+    <PackageReference Include="MeddlingIdiot.Greenlight.Sdk" Version="1.2.2" />
+    <PackageReference Include="MeddlingIdiot.Velopack" Version="1.2.3" />
   </ItemGroup>
 
   <!-- The mascot, for the tray icon and the executable. Same icon the other apps use. -->
